@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">asn-api-uat.shaeryldatatech.in</domain>
+        <domain includeSubdomains="true">asn-api-qa.shaeryldatatech.in</domain>
+        <domain includeSubdomains="true">asn-api-app.shaeryldatatech.in</domain>
+        <domain includeSubdomains="true">asnbucketdevqa.s3.amazonaws.com</domain>
+        <domain includeSubdomains="true">d3uwo5oqixn6qw.cloudfront.net</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config> 

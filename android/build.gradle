@@ -1,0 +1,38 @@
+buildscript {
+    // Keep Kotlin aligned with AGP 7.4.x (uses Kotlin 1.8.22)
+    // ext.kotlin_version = '1.8.22'
+    // ext.gradleVersion = '7.4.2'
+    ext.kotlin_version = '1.9.22' //1.8.10
+    ext.gradleVersion = '8.3.2'//8.2.1
+    repositories {
+        google()
+        mavenCentral()
+        //jcenter()
+        // maven { url "https://maven.sumsub.com/repository/maven-public/" }
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:$gradleVersion"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // tasks.withType(JavaCompile) {
+    //     options.compilerArgs << "--release" << "17"
+    // }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

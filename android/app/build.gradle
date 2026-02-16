@@ -73,7 +73,7 @@ android {
         // targetSdkVersion 35  
         // versionCode flutterVersionCode.toInteger()
         // versionName flutterVersionName
-        versionCode 21
+        versionCode 22
         versionName "1.0.1"
         
         // Memory configuration to prevent OutOfMemoryError
